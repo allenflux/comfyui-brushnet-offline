@@ -1,4 +1,4 @@
-# ComfyUI-BrushNet · 接线图册
+# BrushNet · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -18,17 +18,7 @@
 
 工作流标识 `BlendInpaint`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Blend Inpaint"]
-    A["inpaint · IMAGE<br/>kernel · INT<br/>mask · MASK<br/>original · IMAGE<br/>另有 1 项"] -->|必填| N
-    B["origin · VECTOR"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Blend Inpaint · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -47,15 +37,7 @@ flowchart LR
 
 工作流标识 `BrushNet`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["BrushNet"]
-    A["brushnet · BRMODEL<br/>end_at · INT<br/>image · IMAGE<br/>mask · MASK<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![BrushNet · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -80,15 +62,7 @@ flowchart LR
 
 工作流标识 `BrushNetLoader`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["BrushNet Loader"]
-    A["brushnet · COMBO<br/>dtype · COMBO"] -->|必填| N
-    N -->|输出| Z["brushnet · BRMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![BrushNet Loader · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -102,15 +76,7 @@ flowchart LR
 
 工作流标识 `CutForInpaint`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["Cut For Inpaint"]
-    A["height · INT<br/>image · IMAGE<br/>mask · MASK<br/>width · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>origin · VECTOR"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Cut For Inpaint · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -128,15 +94,7 @@ flowchart LR
 
 工作流标识 `PowerPaint`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["PowerPaint"]
-    A["clip · CLIP<br/>end_at · INT<br/>fitting · FLOAT<br/>function · COMBO<br/>另有 10 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PowerPaint · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,15 +123,7 @@ flowchart LR
 
 工作流标识 `PowerPaintCLIPLoader`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["PowerPaint CLIP Loader"]
-    A["base · COMBO<br/>powerpaint · COMBO"] -->|必填| N
-    N -->|输出| Z["clip · CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PowerPaint CLIP Loader · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -187,15 +137,7 @@ flowchart LR
 
 工作流标识 `RAUNet`　·　菜单 `inpaint`
 
-```mermaid
-flowchart LR
-    N["RAUNet"]
-    A["du_end · INT<br/>du_start · INT<br/>model · MODEL<br/>xa_end · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![RAUNet · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
