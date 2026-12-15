@@ -1,50 +1,96 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="BrushNet · 重绘蒙版区域并将结果融回原图"></h1>
+# BrushNet
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/015-blend-inpaint.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 BrushNet 或 PowerPaint 对蒙版区域进行局部重绘。可先裁出待修改区域，在局部完成采样，再将结果与原图融合，保留周围画面。
+## 简介
 
-## 使用示例
+用 BrushNet 或 PowerPaint 对蒙版区域进行局部重绘。
 
-![准备原图与蒙版 → 裁出待修改区域 → 使用BrushNet重绘 → 将局部结果融回原图](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可选 BrushNet 或 PowerPaint 局部重绘
+- 设置重绘强度和生效区间
+- 用蒙版裁切区域并调节贴回时的融合边缘
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [BrushNet Loader](docs-cn/ports-01.md#node-3) · `dtype`  
+  `float16` · `bfloat16` · `float32` · `float64`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 7 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>重绘局部并融回原图</summary>
+
+将原图和蒙版送入裁切节点，留出足够的周边画面作为参考。完成局部重绘后再贴回原图，重点检查接缝处的颜色和纹理。
+
+相关节点　[Cut For Inpaint](docs-cn/ports-01.md#node-4) · [BrushNet Loader](docs-cn/ports-01.md#node-3) · [BrushNet](docs-cn/ports-01.md#node-2) · [Blend Inpaint](docs-cn/ports-01.md#node-1)
+
+![重绘局部并融回原图](docs-cn/art/workflow.svg)
+
+![Cut For Inpaint 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>蒙版混合两张图</summary>
+
+用值为 `0.5` 的均匀蒙版混合两张纯色图，设置 `kernel=3` 和 `sigma=1.0`。
+
+示例节点　[Blend Inpaint](docs-cn/ports-01.md#node-1)
+
+![蒙版混合两张图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>用 SDXL 把菠萝替换成花瓶</summary>
+
+![用 SDXL 把菠萝替换成花瓶](example/BrushNet_SDXL_basic.png)
+
+</details>
+
+<details>
+<summary>用 PowerPaint 扩展画面</summary>
+
+![用 PowerPaint 扩展画面](example/PowerPaint_outpaint.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[蒙版混合两张图 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/015-blend-inpaint.json)
+
+预览图尺寸应为 `96 × 64` 像素。
+
+[用 SDXL 把菠萝替换成花瓶 · JSON](example/BrushNet_SDXL_basic.json) · [用 PowerPaint 扩展画面 · JSON](example/PowerPaint_outpaint.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.7**　·　**7** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-brushnet-offline@1.0.7 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Blend Inpaint**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `BrushNet`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Blend Inpaint](docs-cn/ports-01.md#node-1) | `BlendInpaint` | 5 / 1 | `IMAGE` · `MASK` |
-| [BrushNet](docs-cn/ports-01.md#node-2) | `BrushNet` | 10 / 0 | `MODEL` · `CONDITIONING` · `LATENT` |
-| [BrushNet Loader](docs-cn/ports-01.md#node-3) | `BrushNetLoader` | 2 / 0 | `BRMODEL` |
-| [Cut For Inpaint](docs-cn/ports-01.md#node-4) | `CutForInpaint` | 4 / 0 | `IMAGE` · `MASK` · `VECTOR` |
-| [PowerPaint](docs-cn/ports-01.md#node-5) | `PowerPaint` | 14 / 0 | `MODEL` · `CONDITIONING` · `LATENT` |
-| [PowerPaint CLIP Loader](docs-cn/ports-01.md#node-6) | `PowerPaintCLIPLoader` | 2 / 0 | `CLIP` |
-| [RAUNet](docs-cn/ports-01.md#node-7) | `RAUNet` | 5 / 0 | `MODEL` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
